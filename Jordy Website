@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordy Neon Website</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0a0a0a;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(0,0,0,0.5);
+position:sticky;
+top:0;
+backdrop-filter:blur(10px);
+}
+
+nav h1{
+color:#00ffff;
+text-shadow:0 0 10px #00ffff,0 0 20px #00ffff;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00ffff;
+text-shadow:0 0 10px #00ffff;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h2{
+font-size:50px;
+text-shadow:0 0 10px #00ffff,0 0 40px #00ffff;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #00ffff;}
+to{ text-shadow:0 0 40px #00ffff,0 0 80px #00ffff;}
+}
+
+.typing{
+margin-top:20px;
+font-size:22px;
+color:#00ffff;
+}
+
+/* BUTTONS */
+
+.buttons{
+margin-top:30px;
+}
+
+.btn{
+padding:15px 30px;
+margin:10px;
+font-size:18px;
+border:none;
+cursor:pointer;
+border-radius:10px;
+background:#00ffff;
+color:black;
+transition:0.3s;
+box-shadow:0 0 10px #00ffff;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #00ffff,0 0 60px #00ffff;
+}
+
+/* SECTION */
+
+section{
+padding:80px 20px;
+text-align:center;
+}
+
+.card{
+max-width:600px;
+margin:auto;
+padding:30px;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+box-shadow:0 0 20px rgba(0,255,255,0.3);
+}
+
+/* PARTICLE CANVAS */
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.hero h2{
+font-size:32px;
+}
+
+.typing{
+font-size:18px;
+}
+
+nav{
+flex-direction:column;
+gap:10px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+<h1>Jordy</h1>
+<div>
+<a href="#">Home</a>
+<a href="#about">About</a>
+</div>
+</nav>
+
+<div class="hero">
+
+<h2>Welcome to Jordy's Website</h2>
+
+<div class="typing" id="typing"></div>
+
+<div class="buttons">
+
+<button class="btn" onclick="coolEffect()">Click Me</button>
+<button class="btn" onclick="changeColor()">Change Theme</button>
+
+</div>
+
+</div>
+
+<section id="about">
+
+<div class="card">
+
+<h2>About</h2>
+
+<p>
+This is Jordy's futuristic neon website built with HTML, CSS, and JavaScript.
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+/* TYPING EFFECT */
+
+const text = "Coder • Creator • Future Builder";
+let i = 0;
+
+function typing(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typing,80);
+
+}
+
+}
+
+typing();
+
+/* BUTTON EFFECT */
+
+function coolEffect(){
+
+alert("🔥 Welcome to Jordy's Website!");
+
+}
+
+/* THEME CHANGE */
+
+function changeColor(){
+
+document.body.style.background =
+"linear-gradient(45deg,#000428,#004e92)";
+
+}
+
+/* PARTICLES */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ffff";
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+ctx.fill();
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
